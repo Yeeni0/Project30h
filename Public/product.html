@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Produit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Détail du produit</h1>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="cart.html">Panier</a>
+  </nav>
+</header>
+
+<section id="product-page" style="max-width:900px; margin:40px auto; display:flex; gap:40px;">
+
+ 
+  <img id="product-image" src="" alt="Produit" style="width:350px; border-radius:10px;">
+
+
+  <div>
+    <h2 id="product-name"></h2>
+    <p id="product-description"></p>
+    <h3 id="product-price" style="color:#8b0000;"></h3>
+
+    <button id="add-btn" style="margin-top:20px;">Ajouter au panier</button>
+
+    <p style="margin-top:20px;">
+      <a href="catalogue.html">← Retour au catalogue</a>
+    </p>
+  </div>
+
+</section>
+
+<script src="cart.js"></script>
+
+<script>
+
+const products = [
+  {
+    id: 1,
+    name: "Saucisse Alsacienne",
+    price: 7.90,
+    description: "Une saucisse fumée au goût authentique, parfaite pour la choucroute.",
+    image: "c:\\Users\\titou\\Downloads\\saucisse-fond-rouge-mot-saucisse-dessus_783884-268125.webp"
+  },
+  {
+    id: 2,
+    name: "Saucisse de Morteau",
+    price: 10.00,
+    description: "La vraie saucisse de Toulouse, idéale pour le cassoulet.",
+    image: "c:\\Users\\titou\\Downloads\\pexels-photo-929137.webp"
+  },
+  {
+    id: 3,
+    name: "Merguez Artisanale",
+    price: 8.20,
+    description: "Une merguez épicée et artisanale, parfaite pour le barbecue.",
+    image: "merguez.jpg"
+  }
+   ,{
+    id: 4,
+    name: "Saucisse au Jambon ",
+    price: 22,
+    description: "La meilleure saucisse avec du jambon, qui le vaut bien !",
+    image : "c:\\Users\\titou\\Downloads\\assiette-saucisses-choucroute-table-bois-menu-traditionnel-oktoberfest_2829-4163.webp"
+  }
+];
+
+
+const params = new URLSearchParams(window.location.search);
+const id = parseInt(params.get("id"));
+
+
+const product = products.find(p => p.id === id);
+
+if (!product) {
+  document.getElementById("product-page").innerHTML = "<h2>Produit introuvable.</h2>";
+} else {
+ 
+  document.getElementById("product-image").src = "assets/images/" + product.image;
+  document.getElementById("product-name").textContent = product.name;
+  document.getElementById("product-description").textContent = product.description;
+  document.getElementById("product-price").textContent = product.price + " €";
+
+
+  document.getElementById("add-btn").addEventListener("click", () => {
+    addToCart(product);
+  });
+}
+</script>
+</body>
+</html>
